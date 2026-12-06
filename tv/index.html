@@ -219,7 +219,7 @@ var NOTICE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5rfuQQlWOyh8dX
       if(m.pay&&payLine){pay=payLine.split('. ')[0].replace(/\.$/,'');var dl=deadline(pay);if(dl==='closed'){canPay=false;pay=''}else if(dl)pay+=' <span class="left">'+dl+'</span>'}
       var info='<div class="nm">'+m.name+'</div><div class="when">'+when(m.lines[0]||'')+'</div>'+
         (wi?'<div class="wi">Team weigh-in: '+wi+'</div>':'')+
-        (pay?'<div class="pay">'+pay+'</div>':free?'<div class="free">No fee</div>':'');
+        (pay?'<div class="pay">'+pay+'</div>':free?'<div class="free">No fee</div>':'')+(!canPay&&m.lines.some(function(x){return /register your wrestler yourself/i.test(x)})?'<div class="pay">Online payment closed. Must self-register at fargorumble.com</div>':'');
       var btns=(canPay?'<a class="btn pay" href="https://stanleywrestlingclub.org/tournaments" target="_blank" rel="noopener">Pay online</a>':'')+(m.flyer?'<a class="btn" href="'+m.flyer+'" target="_blank" rel="noopener">See the flyer</a>':'');
       info+=btns?'<div class="btns">'+btns+'</div>':'';
       return canPay?'<div class="tn paycard"><div class="info">'+info+'</div><div class="qr">'+QR+'<b>Scan to pay</b></div></div>':'<div class="tn">'+info+'</div>'}).join('')

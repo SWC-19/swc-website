@@ -157,7 +157,7 @@ var NOTICE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5rfuQQlWOyh8dX
         continue}
       var rows=SCHED.times(d.getFullYear(),d.getMonth(),d.getDate()),isT=d.getTime()===t.getTime();
       html+='<div class="day'+(isT?' today':d<t?' past':'')+'"><div class="dt"><span>'+DAYS[d.getDay()]+'</span><em>'+d.getDate()+'</em>'+(isT?'<span class="tag">TODAY</span>':'')+'</div><div class="tm">'+
-        rows.map(function(r){return '<div><b>'+(r[0]==='Practice'?'':r[0])+'</b><span>'+r[1]+'–'+r[2]+' PM</span></div>'}).join('')+'</div></div>';
+        rows.map(function(r){return '<div><b>'+(r[0]==='Practice'?'':r[0])+'</b><span>'+r[1]+'–'+r[2]+' '+(r[3]||'PM')+'</span></div>'}).join('')+'</div></div>';
     }
     $('days').innerHTML=html||'<div class="none">No practice this week. Watch Heja for updates.</div>';
     // next week: one short line per day, so parents can plan ahead
@@ -170,7 +170,7 @@ var NOTICE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5rfuQQlWOyh8dX
           nw+='<div class="nwr off"><span class="d">'+lbl+'</span><span class="t">No practice'+(why2?' · '+why2:'')+'</span></div>'}
         continue}
       nw+='<div class="nwr"><span class="d">'+lbl+'</span><span class="t">'+SCHED.times(e.getFullYear(),e.getMonth(),e.getDate()).map(function(r){
-        return '<span>'+(r[0]==='Practice'?'':'<b>'+r[0]+'</b>')+r[1]+'–'+r[2]+'</span>'}).join('')+'</span></div>';
+        return '<span>'+(r[0]==='Practice'?'':'<b>'+r[0]+'</b> ')+r[1]+'–'+r[2]+(r[3]?' '+r[3]:'')+'</span>'}).join('')+'</span></div>';
     }
     var s0=new Date(start);s0.setDate(start.getDate()+7);
     var nwh=nw?'<h3>Next week · starts '+MON[s0.getMonth()]+' '+s0.getDate()+'</h3>'+nw:'';

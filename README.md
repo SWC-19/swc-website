@@ -60,7 +60,7 @@ If a price changes in the form, change it in the Pay section and the "What does 
 ## Practice times
 | Month | Group | Days and times |
 |---|---|---|
-| Nov-Dec 2026 | Preseason | Mon, Tue, Thu 4:00-5:15 PM through Nov 26, 4:00-5:30 PM from Mon Nov 30 (dates listed by hand; no practice Nov 26, Dec 3 and Dec 10 (dual nights), Dec 24, 29, 31) |
+| Nov-Dec 2026 | Preseason | Mon, Tue, Thu 4:00-5:15 PM through Nov 26, 4:00-5:30 PM from Mon Nov 30 (dates listed by hand; no practice Nov 26, Dec 3 and Dec 10 (dual nights), Dec 24, 29, 31). Mon Dec 28 is 9:00-10:00 AM, Rumble on Red wrestlers only (weight check) |
 | Jan 5 - Feb 4, 2027 | Advanced girls | Mon, Tue, Thu 4:00-5:30 PM |
 | Jan 5 - Feb 4, 2027 | Advanced boys | Mon, Tue, Thu 5:30-7:00 PM |
 | Feb-Mar 2027 | Beginners | Tue, Thu 4:00-4:45 PM (from Feb 9) |

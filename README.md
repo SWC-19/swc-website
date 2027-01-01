@@ -105,6 +105,10 @@ Still in the script near the bottom of `index.html`:
 
 The meets list in the Schedule section is plain HTML. When a tournament changes, update it there and in `EVENTS`. The club TV reads this list too (name, `data-end`, first line of details, and the red PAY button).
 
+## Top banner (boys and girls)
+- Added Jan 1, 2027 at Coach John's ask: `<section class="bgb">`, blue half and pink half, each half links to its practice times. Birds: `photos/teams/boys-bird.webp`, `girls-bird.webp` (from the two club logos). "Registration is open" sits right under it.
+- To bring the old top back: `git revert` the commit "Top banner: Boys & Girls Wrestling Club".
+
 ## Club TV (/tv)
 - Homepage hero has a "This week at SWC" card on the right (added Nov 24 at the coach's request): what the page is for, a QR code to stanleywrestlingclub.org/tv on computers, an "Open this week" button on phones, and Add to Home Screen steps for iPhone and Android. /tv has an apple-touch-icon and tv/manifest.json so the saved icon is the club logo named "SWC Week".
 - `tv/index.html`: one screen for the TV at the club (1920x1080, Fire TV Stick with the Silk browser). Not linked from the site.

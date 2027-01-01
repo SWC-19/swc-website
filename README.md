@@ -6,7 +6,7 @@ Live at https://stanleywrestlingclub.org (domain bought on Cloudflare; DNS: four
 ## How it works
 - The whole site is one long page in one file, `index.html`. Photos are in `photos/site/`.
 - Photos appear at the top (hero), in About, above the meets list, in Parents, and in the Photos gallery. Tapping any photo opens a full-screen viewer that steps through every photo in the gallery, uncropped. Full-size photos (photo-28 to photo-31) look best in the big spots.
-- Sections, top to bottom: hero with registration buttons and countdown, Teams (Girls and Boys: logo, practice times; right under registration, coach request Jan 1), team photo and four quick boxes (Register, Pay fees, Calendar, Tournaments), Season dates, About the club, Get started (four steps), Schedule (next practice, meets and tournaments, season calendar), Pay, Parents, Photos, Donate/sponsor, Contact.
+- Sections, top to bottom: hero with registration buttons and countdown, Teams (Girls and Boys: logo, practice times; right under registration, coach request Jan 1), team photo and four quick boxes (Register, Pay fees, Calendar, Tournaments), Season dates, About the club, Get started (four steps), Schedule (address, season calendar, meets and tournaments), Pay, Parents, Photos, Donate/sponsor, Contact.
 - It is hosted free with GitHub Pages from the `main` branch. Changes go live about a minute after they reach `main`.
 - There is no server and no database. Nothing about families is stored here.
 
@@ -91,13 +91,13 @@ Every Mon/Tue/Thu in January (from Jan 11), February and March is marked as a pr
 - Apr 2-4: Heartland USA National Duals, Council Bluffs, IA (only for wrestlers who place top 2 at the NDUSA Team ND Qualifier). Weigh-ins Fri Apr 2; duals Sat-Sun Apr 3-4. Mid-America Center: Elementary, Middle School, Girls 1st-8th. Iowa West Field House: High School boys and girls.
 - Apr 9-11: Black Hills Nationals, James Kjerstad Event Center, 915 E. Centre Street, Rapid City, SD. Fri Apr 9 weigh-ins 12U and under; Sat Apr 10 free clinic and competition 12U and under; Sun Apr 11 weigh-ins and competition 14U and up (times TBA). AAU card required; families register and pay on their own.
 
-## Changing dates (calendar, countdown, next practice)
-Practice days and times live in `schedule.js` (one place, read by the homepage calendar, the "Next practice" card and the club TV):
+## Changing dates (calendar, countdown, Teams boxes)
+Practice days and times live in `schedule.js` (one place, read by the homepage calendar, the Teams boxes and the club TV):
 - `PRACTICE`: which days are practice days (blue on the calendar). Nov and Dec are listed by hand; Jan-Mar are every Mon/Tue/Thu. Remove a day off with `.filter`.
 - `SCHED`: the practice times listed under each month on the calendar.
-- `times(y,m,d)`: the groups and times for one practice day. The calendar chips, the "Next practice" card and the TV all use it.
+- `times(y,m,d)`: the groups and times for one practice day. The calendar chips, the Teams boxes and the TV all use it.
 
-The Teams section (girls and boys) also reads its times and "Next practice" from `schedule.js`. Its date labels ("Jan 11 – Feb 4", "From Feb 8") are plain HTML. Logos are in `photos/teams/`. The girls logo also sits in the top bar, on the other side of the club name from the club logo (`girls-logo-small.png`). The dual team names and posters are left off on purpose (add them only if Coach John asks).
+The Teams section (Girls Advanced, Boys Advanced, Boys and Girls Beginners) also reads its times and "Next practice" from `schedule.js`. Its date labels ("Jan 11 – Feb 4", "From Feb 8", "Feb 9 – Mar 31") are plain HTML. Logos are in `photos/teams/`. The girls logo also sits in the top bar, on the other side of the club name from the club logo (`girls-logo-small.png`). The dual team names and posters are left off on purpose (add them only if Coach John asks).
 
 Still in the script near the bottom of `index.html`:
 - `EVENTS`: season starts, duals, tournaments and deadlines. The season calendar shows them, and the countdown at the top of the page counts down to the next one. Colors: `s` season starts (green), `d` varsity dual (red), `r` tournament (black), `k` deadline (purple). Months are numbered from 0 (Jan = 0, Dec = 11). Use `e` for the last day of a multi-day event.
@@ -152,7 +152,7 @@ The Tally forms (Registration, Pay Dues, Tournament) are open.
 - No online giving on the site for now (user, Nov 2026: card fees would take part of each gift). Donations are by check with the form only.
 
 ## Schedule section
-- Clicking Schedule lands on the "Next practice" card, then a practice schedule (one card per part of the season: Preseason, January, February & March) listing each group, days and times, with the "Next practice" card (filled in by script) on top, then the month calendar (each date shows what is on it: practice groups with start times (Preseason "Practice 4:00" blue; Jan-Mar "Girls" magenta, "Boys" blue, "Beginners" teal, from pchips() in the script; end times show on computers only), varsity duals in red, tournaments in black, start dates in green; short names come from each EVENTS entry's `s` field; today has a yellow outline), then the tournament list. If practice times change, update both these cards and the calendar data (SCHED / ptimes in the script).
+- Clicking Schedule lands on the address, a link up to the Teams boxes for practice times, the "No practice the week of Jan 4" note (hides itself from Jan 11) and the "subject to change" line, then the month calendar (each date shows what is on it: practice groups with start times (Preseason "Practice 4:00" blue; Jan-Mar "Girls" magenta, "Boys" blue, "Beginners" teal, from pchips() in the script; end times show on computers only), varsity duals in red, tournaments in black, start dates in green; short names come from each EVENTS entry's `s` field; today has a yellow outline), then the tournament list. The "Next practice" card and the Preseason, January and February & March cards were taken off Jan 1 (Coach John) because they repeated the Teams boxes. If practice times change, update `schedule.js` and the date labels in the Teams boxes.
 
 ## Club board
 - Lionie Fladeland (President), Jake Carpenter (Vice President), Danielle Fladeland (Secretary). Shown on the website under the coaches ("Club board" box) and on page 2 of the parent handbook.

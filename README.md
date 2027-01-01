@@ -44,7 +44,7 @@ Live at https://stanleywrestlingclub.org (domain bought on Cloudflare; DNS: four
 
 ## Season dates
 - **Preseason:** starts Mon Nov 9, 2026. Mon/Tue/Thu 4:00-5:15 PM through Nov 26, 4:00-5:30 PM from Mon Nov 30. 2nd-6th grade with 2+ years of experience. Runs Nov 9 - Dec 31. No fee. USA Wrestling membership required.
-- **Advanced boys and girls:** Tue Jan 5 - Mar 31, 2027. 2nd-6th grade with 2+ years of experience.
+- **Advanced boys and girls:** Mon Jan 11 - Mar 31, 2027. 2nd-6th grade with 2+ years of experience.
 - **Beginners:** Tue Feb 9 - Mar 31, 2027. Age 5 to 6th grade. First- and second-year wrestlers. Tue/Thu.
 
 ## Fees (from the registration form)
@@ -61,13 +61,13 @@ If a price changes in the form, change it in the Pay section and the "What does 
 | Month | Group | Days and times |
 |---|---|---|
 | Nov-Dec 2026 | Preseason | Mon, Tue, Thu 4:00-5:15 PM through Nov 26, 4:00-5:30 PM from Mon Nov 30 (dates listed by hand; no practice Nov 26, Dec 3 and Dec 10 (dual nights), Dec 24, 29, 31). Mon Dec 28 is 9:00-10:00 AM, Rumble KIDS ONLY (weight check); shown as the time, then "Rumble KIDS ONLY" |
-| Jan 5 - Feb 4, 2027 | Advanced girls | Mon, Tue, Thu 4:00-5:30 PM |
-| Jan 5 - Feb 4, 2027 | Advanced boys | Mon, Tue, Thu 5:30-7:00 PM |
+| Jan 11 - Feb 4, 2027 | Advanced girls | Mon, Tue, Thu 4:00-5:30 PM |
+| Jan 11 - Feb 4, 2027 | Advanced boys | Mon, Tue, Thu 5:30-7:00 PM |
 | Feb-Mar 2027 | Beginners | Tue, Thu 4:00-4:45 PM (from Feb 9) |
 | Feb 8 - Mar 2027 | Advanced girls | Mon 4:00-5:30 PM; Tue, Thu 4:45-6:00 PM |
 | Feb 8 - Mar 2027 | Advanced boys | Mon 5:30-7:00 PM; Tue, Thu 6:00-7:15 PM |
 
-Every Mon/Tue/Thu in January (from Jan 5), February and March is marked as a practice day, except Thu Jan 7 (varsity dual night, no practice). No practice on varsity dual nights.
+Every Mon/Tue/Thu in January (from Jan 11), February and March is marked as a practice day. No practice the week of Jan 4 (coach decision Jan 1). No practice on varsity dual nights.
 
 ## Meets and tournaments
 - Dec 3: Varsity dual, away at DLB (Des Lacs-Burlington; moved from home on Nov 24). Still no club practice that night.

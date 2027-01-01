@@ -8,11 +8,13 @@
 <meta name="apple-mobile-web-app-title" content="SWC Week">
 <meta name="theme-color" content="#0B1220">
 <link rel="manifest" href="/tv/manifest.json">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;700&display=swap">
 <style>
 /* Club TV: one screen, nothing rotates. Built for a 1920x1080 TV; sizes scale with the screen.
    Practice days and times come from /schedule.js and tournaments from the homepage list, so this page
-   never needs editing. The red notice bar comes from the "SWC TV notice" Google Sheet (NOTICE_CSV below). */
+   rarely needs editing. A week or more without practice turns the left side into "No practice" with the day
+   practice starts. Buddy Night (right side) shows through its date in BUDDY below, then goes away by itself.
+   Add ?day=2027-02-09 to the address to preview any day. The red notice bar comes from the "SWC TV notice" Google Sheet (NOTICE_CSV below). */
 :root{--blue:#0B4BB5;--red:#C8102E;--ink:#0B1220;--panel:#121C33;--line:#26324F;--txt:#F4F6FB;--muted:#A9B4CC;
 --display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -20,6 +22,7 @@ html,body{margin:0;height:100%;background:var(--ink);color:var(--txt);font-famil
 .top{height:10vh;display:flex;align-items:center;gap:1.4vw;padding:0 3vw;background:#060B16;border-bottom:.5vh solid var(--red)}
 .top img{height:7.4vh;width:7.4vh}
 .top .club{font-family:var(--display);font-weight:800;font-size:4.4vh;letter-spacing:.04em;text-transform:uppercase}
+.top .club+img{border-radius:50%}
 .top .clock{margin-left:auto;font-family:var(--display);font-weight:800;font-size:4.6vh}
 .main{height:90vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3vw;padding:4vh 3vw}
 h2{margin:0 0 2.4vh;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:5.4vh;letter-spacing:.02em;line-height:1}
@@ -77,6 +80,34 @@ body.hasnote .tn{padding:1.1vh 1.4vw;margin-bottom:1.2vh}
 body.hasnote h2{margin-bottom:1.6vh}
 body.hasnote .qr svg{width:18vh;height:18vh}
 .btns{display:none}
+/* No practice this week (or next): takes the place of the practice cards */
+.np h2{font-size:12vh;margin:0 0 1.4vh;color:#fff;text-shadow:.5vh .5vh 0 var(--red)}
+.np .wk{font-family:var(--display);font-weight:800;font-size:5.6vh;line-height:1.1;color:var(--muted)}
+.np .st{font-family:var(--display);font-weight:600;font-size:5.2vh;line-height:1.1;margin-top:4vh;padding-top:3.4vh;border-top:2px solid var(--line)}
+.np .st b{display:block;font-weight:800;font-size:8.2vh;line-height:1.05}
+.np .gd{font-family:var(--display);font-weight:800;font-size:3.6vh;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:3.4vh 0 .6vh}
+.np .gr{display:flex;justify-content:space-between;gap:2vw;font-family:var(--display);font-weight:800;font-size:5.2vh;line-height:1.3;white-space:nowrap}
+body.brk #ph,body.brk #nw{display:none}
+/* Buddy Night, same look as the flyer */
+.bud{flex:none;margin:-3.4vh -1vw .8vh;padding:3.4vh 1.6vw 8vh;text-align:center;background:url(/tv/buddy-bg.jpg) center/100% 100% no-repeat;font-family:var(--display);font-weight:800;line-height:1.1}
+.bud[hidden]{display:none}
+.bud .b0{font-style:italic;font-size:3.7vh;text-transform:uppercase;letter-spacing:.02em}
+.bud .b0 i{color:#FF5C70;margin:0 .3vw}
+.bud .b1{font-family:'Anton',var(--display);font-weight:400;font-size:13.4vh;line-height:1.16;text-transform:uppercase;transform:skewX(-8deg);text-shadow:.6vh .6vh 0 #E21C3A;white-space:nowrap}
+.bud .b2{font-style:italic;font-size:6.6vh;text-transform:uppercase;white-space:nowrap;margin-top:.6vh}
+.bud .b3{font-weight:600;font-size:3.9vh;color:#C4DAFF;margin-top:.4vh}
+.bud .b4{font-family:'Anton',var(--display);font-weight:400;font-size:4.8vh;text-transform:uppercase;margin-top:1.6vh}
+.bud .b5{display:flex;justify-content:space-between;gap:1vw;margin-top:.4vh}
+.bud .b5 span{flex:1;font-weight:600;font-size:3.5vh;white-space:nowrap}
+.bud .b5 i{display:block;font-weight:800;font-size:5vh;line-height:1.05;color:#FF5C70;text-transform:uppercase}
+.bud .b6{font-size:3.7vh;margin-top:1.4vh}
+body.buddy #th{font-size:3.8vh;margin-bottom:1vh}
+body.buddy .tn{padding:1vh 1.4vw;margin-bottom:0;display:flex;flex-wrap:wrap;gap:0 1.4vw;align-items:baseline}
+body.buddy .tn .nm{font-size:3.8vh}body.buddy .tn .when{font-size:3vh;margin:0}
+body.buddy.hasnote .bud{margin-top:-2.4vh;padding-top:3vh;padding-bottom:7vh;margin-bottom:1vh}
+body.buddy.hasnote .bud .b1{font-size:10.4vh}body.buddy.hasnote .bud .b2{font-size:5.6vh}body.buddy.hasnote .bud .b3,body.buddy.hasnote .bud .b6{font-size:3.3vh}
+body.buddy.hasnote .bud .b4{font-size:4vh;margin-top:.8vh}body.buddy.hasnote .bud .b5 i{font-size:4vh}body.buddy.hasnote .bud .b5 span{font-size:3.1vh}
+body.hasnote .np h2{font-size:10vh}body.hasnote .np .st{margin-top:3vh;padding-top:2.6vh}body.hasnote .np .st b{font-size:7vh}body.hasnote .np .gd{margin-top:2vh}body.hasnote .np .gr{font-size:4.6vh}
 /* Phones and other tall screens (the back-door sign's QR code opens this page): stack everything, let it scroll,
    and swap the scan-to-pay code for buttons, since you can't scan your own screen. */
 @media (max-width:900px),(max-aspect-ratio:1/1){
@@ -109,28 +140,80 @@ body.hasnote .qr svg{width:18vh;height:18vh}
   .nwr,body.tight .nwr{font-size:17px;padding:8px 10px;gap:12px}
   .nwr .d{width:64px}
   .qr{display:none}
+  .np h2,body.hasnote .np h2{font-size:52px;margin-bottom:6px;text-shadow:3px 3px 0 var(--red)}
+  .np .wk{font-size:24px}
+  .np .st,body.hasnote .np .st{font-size:22px;margin-top:20px;padding-top:18px}
+  .np .st b,body.hasnote .np .st b{font-size:34px}
+  .np .gd,body.hasnote .np .gd{font-size:17px;margin:16px 0 4px}
+  .np .gr,body.hasnote .np .gr{font-size:22px}
+  .bud,body.buddy.hasnote .bud{margin:0 -8px 20px;padding:26px 14px 76px}
+  .bud .b0{font-size:17px}
+  .bud .b1,body.buddy.hasnote .bud .b1{font-size:min(17vw,92px);text-shadow:3px 3px 0 #E21C3A}
+  .bud .b2,body.buddy.hasnote .bud .b2{font-size:min(7.6vw,44px)}
+  .bud .b3,.bud .b6,body.buddy.hasnote .bud .b3,body.buddy.hasnote .bud .b6{font-size:19px;margin-top:6px}
+  .bud .b4,body.buddy.hasnote .bud .b4{font-size:28px;margin-top:14px}
+  .bud .b5 span,body.buddy.hasnote .bud .b5 span{font-size:16px;white-space:normal}
+  .bud .b5 i,body.buddy.hasnote .bud .b5 i{font-size:26px}
+  body.buddy #th{font-size:24px;margin-bottom:12px}
+  body.buddy .tn{padding:14px}body.buddy .tn .nm{font-size:22px}body.buddy .tn .when{font-size:16px}
   .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
   .btn{display:inline-block;padding:10px 16px;border-radius:99px;background:#26324F;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
   .btn.pay{background:var(--red)}
 }
 </style></head>
 <body>
-<div class="top"><img src="/handbook/logo.png" alt=""><div class="club">Stanley Wrestling Club</div><div class="clock" id="clock"></div></div>
+<div class="top"><img src="/handbook/logo.png" alt=""><div class="club">Stanley Wrestling Club</div><img src="/photos/teams/girls-logo.png" alt=""><div class="clock" id="clock"></div></div>
 <div class="notice" id="notice" hidden><small>NOTICE</small><span id="noticeTxt"></span></div>
 <div class="main">
   <div class="col"><h2 id="ph">Practice this week</h2><div class="days" id="days"></div><div class="nw" id="nw"></div><div class="addr">104 S Main St, Stanley · Drop off 5 minutes before practice, pick up on time<br>Team news is on the Heja app · team code <b>GR986946</b></div></div>
-  <div class="col"><h2 id="th">Next tournament</h2><div id="tourn"></div>
+  <div class="col">
+    <div class="bud" id="bud" hidden>
+      <div class="b0">Stanley Wrestling Club <i>plus</i> Stanley Varsity</div>
+      <div class="b1">Buddy Night</div>
+      <div class="b2">Thursday, January 7 · 5 PM</div>
+      <div class="b3">Stanley High School gym<br>Home duals vs Velva and Rugby · Senior Night</div>
+      <div class="b4">All SWC kids</div>
+      <div class="b5"><span><i>Wear</i>your SWC gear</span><span><i>Sit</i>in the stands</span><span><i>Cheer</i>on the varsity</span></div>
+      <div class="b6">5th and 6th graders join the varsity for warm ups</div>
+    </div>
+    <h2 id="th">Next tournament</h2><div id="tourn"></div>
   </div>
 </div>
 <script>
 /* Published-to-web CSV link of the "SWC TV notice" Google Sheet. Whatever is typed in cell A2 shows in the
    red bar; an empty A2 hides the bar. Leave this empty to turn the notice bar off. */
 var NOTICE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5rfuQQlWOyh8dXJWbpL8bDzwL5EJW2vd5JKtKp_9gbUy9Mgqf6bF0zyiKlvofbKPd6VzcOIJxyMol/pub?gid=0&single=true&output=csv';
+/* Buddy Night shows on the right through this day (year, month minus 1, day), then goes away by itself. */
+var BUDDY=new Date(2027,0,7);
 (function(){
   var DAYS=['SUN','MON','TUE','WED','THU','FRI','SAT'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function $(id){return document.getElementById(id)}
-  function today(){var d=new Date();d.setHours(0,0,0,0);return d}
-  function clock(){var n=new Date(),h=n.getHours(),m=n.getMinutes(),ap=h<12?'AM':'PM';h=h%12||12;
+  // ?day=2027-02-09 previews that day; without it the real date is used
+  var pv=/[?&]day=(\d{4})-(\d\d?)-(\d\d?)/.exec(location.search),SHIFT=pv?new Date(+pv[1],+pv[2]-1,+pv[3],12)-new Date():0;
+  function now(){return new Date(Date.now()+SHIFT)}
+  function today(){var d=now();d.setHours(0,0,0,0);return d}
+  // group names, the same as the boxes on the homepage
+  var NAMES={Girls:'Girls Advanced',Boys:'Boys Advanced',Beginners:'Beginners'};
+  function nm(x){return NAMES[x]||x}
+  var FULL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function long(d){return FULL[d.getDay()]+', '+MONTH[d.getMonth()]+' '+d.getDate()}
+  function plus(d,n){var x=new Date(d);x.setDate(d.getDate()+n);return x}
+  // No practice left this week, and this whole week or all of next week has none: show that big, with the day practice
+  // starts and that week's times. Returns '' when the normal practice cards should show.
+  function breakHtml(all,start,t){
+    var next=all.filter(function(d){return d>=t})[0],w1=plus(start,7),w2=plus(start,14);
+    function any(a,b){return all.some(function(d){return d>=a&&d<b})}
+    if(!next||next<w1||(any(start,w1)&&any(w1,w2)))return '';
+    var w=any(start,w1)?w1:start,one=next<plus(w,14),groups=[],by={};
+    var ns=plus(next,-next.getDay()),ne=plus(ns,7);
+    all.forEach(function(d){if(d<next||d>=ne)return;var rows=SCHED.times(d.getFullYear(),d.getMonth(),d.getDate()),k=JSON.stringify(rows);
+      if(!by[k])groups.push(by[k]={days:[],rows:rows});by[k].days.push(FULL[d.getDay()])});
+    return '<div class="np"><h2>No practice</h2><div class="wk">'+(one?'the week of '+MONTH[plus(w,1).getMonth()]+' '+plus(w,1).getDate():'until '+long(next))+'</div>'+
+      '<div class="st">Practice starts<b>'+long(next)+'</b></div>'+
+      groups.map(function(g){var n=g.days.length,dl=n>1?g.days.slice(0,-1).join(', ')+' and '+g.days[n-1]:g.days[0];
+        return '<div class="gd">'+dl+'</div>'+g.rows.map(function(r){return '<div class="gr"><span>'+nm(r[0])+'</span><span>'+r[1]+'–'+r[2]+' '+(r[3]||'PM')+'</span></div>'}).join('')}).join('')+'</div>';
+  }
+  function clock(){var n=now(),h=n.getHours(),m=n.getMinutes(),ap=h<12?'AM':'PM';h=h%12||12;
     $('clock').textContent=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][n.getDay()]+', '+MON[n.getMonth()]+' '+n.getDate()+' · '+h+':'+(m<10?'0':'')+m+' '+ap}
   function bust(u){return u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now()}
   function get(u){return fetch(bust(u),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})}
@@ -147,6 +230,8 @@ var NOTICE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5rfuQQlWOyh8dX
     var html='',all=[];
     Object.keys(SCHED.PRACTICE).forEach(function(k){var ym=k.split('-');SCHED.PRACTICE[k].forEach(function(x){all.push(new Date(+ym[0],+ym[1],x))})});
     all.sort(function(a,b){return a-b});var first=all[0],last=all[all.length-1];
+    var br=breakHtml(all,start,t);document.body.classList.toggle('brk',!!br);
+    if(br){$('days').innerHTML=br;$('nw').innerHTML='';fit();return}
     for(var i=0;i<7;i++){
       var d=new Date(start);d.setDate(start.getDate()+i);
       var list=SCHED.PRACTICE[d.getFullYear()+'-'+d.getMonth()]||[];
@@ -158,7 +243,7 @@ var NOTICE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5rfuQQlWOyh8dX
         continue}
       var rows=SCHED.times(d.getFullYear(),d.getMonth(),d.getDate()),isT=d.getTime()===t.getTime();
       html+='<div class="day'+(isT?' today':d<t?' past':'')+'"><div class="dt"><span>'+DAYS[d.getDay()]+'</span><em>'+d.getDate()+'</em>'+(isT?'<span class="tag">TODAY</span>':'')+'</div><div class="tm">'+
-        rows.map(function(r){return '<div><b>'+(r[0]==='Practice'?'':r[0])+'</b><span>'+r[1]+'–'+r[2]+' '+(r[3]||'PM')+'</span></div>'+(r[4]?'<div class="nt"><b>'+r[4]+'</b></div>':'')}).join('')+'</div></div>';
+        rows.map(function(r){return '<div><b>'+(r[0]==='Practice'?'':nm(r[0]))+'</b><span>'+r[1]+'–'+r[2]+' '+(r[3]||'PM')+'</span></div>'+(r[4]?'<div class="nt"><b>'+r[4]+'</b></div>':'')}).join('')+'</div></div>';
     }
     $('days').innerHTML=html||'<div class="none">No practice this week. Watch Heja for updates.</div>';
     // next week: one short line per day, so parents can plan ahead
@@ -171,7 +256,7 @@ var NOTICE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5rfuQQlWOyh8dX
           nw+='<div class="nwr off"><span class="d">'+lbl+'</span><span class="t">No practice'+(why2?' · '+why2:'')+'</span></div>'}
         continue}
       nw+='<div class="nwr"><span class="d">'+lbl+'</span><span class="t">'+SCHED.times(e.getFullYear(),e.getMonth(),e.getDate()).map(function(r){
-        return '<span>'+(r[0]==='Practice'?'':'<b>'+r[0]+'</b> ')+r[1]+'–'+r[2]+(r[3]?' '+r[3]:'')+(r[4]?' <b style="margin:0 0 0 .6vw">'+r[4]+'</b>':'')+'</span>'}).join('')+'</span></div>';
+        return '<span>'+(r[0]==='Practice'?'':'<b>'+nm(r[0])+'</b> ')+r[1]+'–'+r[2]+(r[3]?' '+r[3]:'')+(r[4]?' <b style="margin:0 0 0 .6vw">'+r[4]+'</b>':'')+'</span>'}).join('')+'</span></div>';
     }
     var s0=new Date(start);s0.setDate(start.getDate()+7);
     var nwh=nw?'<h3>Next week · starts '+MON[s0.getMonth()]+' '+s0.getDate()+'</h3>'+nw:'';
@@ -228,7 +313,8 @@ var NOTICE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5rfuQQlWOyh8dX
     fit();
   }
   function renderNote(){$('noticeTxt').textContent=NOTE;$('notice').hidden=!NOTE;document.body.classList.toggle('hasnote',!!NOTE);fit()}
-  function render(){clock();renderDays();renderTourn();renderNote()}
+  function renderBuddy(){var on=today()<=BUDDY;$('bud').hidden=!on;document.body.classList.toggle('buddy',on)}
+  function render(){clock();renderBuddy();renderDays();renderTourn();renderNote()}
 
   function loadSched(){return get('/schedule.js').then(function(js){var w={};new Function('window',js)(w);if(w.SWC&&w.SWC.times)SCHED=w.SWC})}
   function loadMeets(){return get('/').then(function(h){
@@ -249,7 +335,7 @@ var NOTICE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5rfuQQlWOyh8dX
   // Every refresh keeps the last good data if the Wi-Fi or the website is down, so the screen never goes blank.
   // each source draws as soon as it arrives, so a slow Google Sheet never holds up the practice times
   function refresh(){[loadSched,loadMeets,loadNote].forEach(function(f){f().then(render,function(){})})}
-  refresh();
+  render();refresh();
   setInterval(clock,10000);
   setInterval(render,60*1000);            // the day rolls over at midnight
   setInterval(refresh,15*60*1000);        // schedule and tournaments

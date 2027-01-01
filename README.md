@@ -6,7 +6,7 @@ Live at https://stanleywrestlingclub.org (domain bought on Cloudflare; DNS: four
 ## How it works
 - The whole site is one long page in one file, `index.html`. Photos are in `photos/site/`.
 - Photos appear at the top (hero), in About, above the meets list, in Parents, and in the Photos gallery. Tapping any photo opens a full-screen viewer that steps through every photo in the gallery, uncropped. Full-size photos (photo-28 to photo-31) look best in the big spots.
-- Sections, top to bottom: hero with countdown and four quick boxes (Register, Pay fees, Calendar, Tournaments), Season dates, About the club, Get started (four steps), Teams (Girls and Boys: logo, practice times, dual team name), Schedule (next practice, meets and tournaments, season calendar), Pay, Parents, Photos, Donate/sponsor, Contact.
+- Sections, top to bottom: hero with countdown and four quick boxes (Register, Pay fees, Calendar, Tournaments), Season dates, About the club, Get started (four steps), Teams (Girls and Boys: logo, practice times), Schedule (next practice, meets and tournaments, season calendar), Pay, Parents, Photos, Donate/sponsor, Contact.
 - It is hosted free with GitHub Pages from the `main` branch. Changes go live about a minute after they reach `main`.
 - There is no server and no database. Nothing about families is stored here.
 
@@ -97,7 +97,7 @@ Practice days and times live in `schedule.js` (one place, read by the homepage c
 - `SCHED`: the practice times listed under each month on the calendar.
 - `times(y,m,d)`: the groups and times for one practice day. The calendar chips, the "Next practice" card and the TV all use it.
 
-The Teams section (girls and boys) also reads its times and "Next practice" from `schedule.js`. Its date labels ("Jan 11 – Feb 4", "From Feb 8") are plain HTML. Logos are in `photos/teams/`. The girls logo also sits in the top bar, on the other side of the club name from the club logo (`girls-logo-small.png`). The dual team posters were left off on purpose (they show kids' faces; add them only if Coach John asks).
+The Teams section (girls and boys) also reads its times and "Next practice" from `schedule.js`. Its date labels ("Jan 11 – Feb 4", "From Feb 8") are plain HTML. Logos are in `photos/teams/`. The girls logo also sits in the top bar, on the other side of the club name from the club logo (`girls-logo-small.png`). The dual team names and posters are left off on purpose (add them only if Coach John asks).
 
 Still in the script near the bottom of `index.html`:
 - `EVENTS`: season starts, duals, tournaments and deadlines. The season calendar shows them, and the countdown at the top of the page counts down to the next one. Colors: `s` season starts (green), `d` varsity dual (red), `r` tournament (black), `k` deadline (purple). Months are numbered from 0 (Jan = 0, Dec = 11). Use `e` for the last day of a multi-day event.

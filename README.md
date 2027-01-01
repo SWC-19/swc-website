@@ -97,7 +97,7 @@ Practice days and times live in `schedule.js` (one place, read by the homepage c
 - `SCHED`: the practice times listed under each month on the calendar.
 - `times(y,m,d)`: the groups and times for one practice day. The calendar chips, the Teams boxes and the TV all use it.
 
-The Teams section (Girls Advanced, Boys Advanced, Boys and Girls Beginners) also reads its times and "Next practice" from `schedule.js`. Its date labels ("Jan 11 – Feb 4", "From Feb 8", "Feb 9 – Mar 31") are plain HTML. Logos are in `photos/teams/`. The girls logo also sits in the top bar, on the other side of the club name from the club logo (`girls-logo-small.png`). The dual team names and posters are left off on purpose (add them only if Coach John asks).
+The Teams section (Girls Advanced, Boys Advanced, Boys and Girls Beginners) also reads its times and "Next practice" from `schedule.js`. Its date labels ("Jan 11 – Feb 4", "From Feb 8", "Feb 9 – Mar 31") are plain HTML. Logos are in `photos/teams/`. The girls logo also sits in the top bar, on the other side of the club name from the club logo (`girls-logo-small.png`). The dual team names and posters are left off the Teams section on purpose (add them only if Coach John asks). The two dual team posters are first in the Photos section (`photos/site/dual-girls-2026.jpg`, `dual-boys-2026.jpg`, coach request Jan 1).
 
 Still in the script near the bottom of `index.html`:
 - `EVENTS`: season starts, duals, tournaments and deadlines. The season calendar shows them, and the countdown at the top of the page counts down to the next one. Colors: `s` season starts (green), `d` varsity dual (red), `r` tournament (black), `k` deadline (purple). Months are numbered from 0 (Jan = 0, Dec = 11). Use `e` for the last day of a multi-day event.

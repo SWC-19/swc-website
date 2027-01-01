@@ -79,10 +79,10 @@ section.hero.cs .herol>p{font-size:18px;line-height:1.45;max-width:62ch;margin:0
 .twho{font-size:14px;color:var(--muted);margin:2px 0 0}
 .tcard.begs{--tc:#0E7C86;--tt:#0E7C86;margin-top:18px}
 .begs .tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 54px}
-.begs .tnext{margin-bottom:10px}.begs .btn{margin-top:8px}
+.begs .thead h3{flex:1;text-align:center}.begs .tnext{margin-bottom:10px}.begs .btn{margin-top:8px}
 @media(max-width:820px){.tgrid,.begs .tbody{grid-template-columns:minmax(0,1fr)}.tcard{scroll-margin-top:130px}}
-@media(max-width:600px){.begs .thead{flex-wrap:wrap}.begs .thead h3{flex:1 1 100%}}
 @media(max-width:420px){.thead{gap:14px}.thead img{width:96px;height:96px}.thead h3{font-size:clamp(30px,11vw,46px)}}
+@media(max-width:600px){.begs .thead{gap:8px}.begs .thead img{width:19vw;height:19vw}.begs .thead h3{font-size:8vw}}
 @media(max-width:350px){.trow{font-size:13px}}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tcard.girls{--tt:#F58BC0}:root:not([data-theme="light"]) .tcard.begs{--tt:#4FC3CE}}
 :root[data-theme="dark"] .tcard.girls{--tt:#F58BC0}:root[data-theme="dark"] .tcard.begs{--tt:#4FC3CE}
@@ -339,7 +339,7 @@ html,body{overflow-x:clip;max-width:100%}
     </article>
   </div>
   <article class="tcard begs" id="beginners" data-team="Beginners">
-    <div class="thead"><img src="/photos/teams/boys-logo.png" alt="SWC boys logo" width="124" height="124" loading="lazy"><img src="/photos/teams/girls-logo.png" alt="SWC girls logo" width="124" height="124" loading="lazy"><h3>Boys and Girls <span>Beginners</span></h3></div>
+    <div class="thead"><img src="/photos/teams/boys-logo.png" alt="SWC boys logo" width="124" height="124" loading="lazy"><h3>Boys and Girls <span>Beginners</span></h3><img src="/photos/teams/girls-logo.png" alt="SWC girls logo" width="124" height="124" loading="lazy"></div>
     <div class="tbody">
       <div>
         <p class="tnext">Next practice<b>Tue, Feb 9 · 4:00–4:45 PM</b></p>

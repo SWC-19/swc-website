@@ -168,6 +168,9 @@ The Tally forms (Registration, Pay Dues, Tournament) are open.
 ## Parent handbook
 - Source: `handbook/handbook.html` (8 letter pages, club colors). Build the PDF with Playwright: open the file and `page.pdf({format:'Letter',printBackground:true,preferCSSPageSize:true})`. Facts come from the website (schedule, fees, contacts, tournament process). Draft sent to the user Nov 10 for review (PDF at handbook/SWC-Parent-Handbook.pdf); linked from the website (Parents section banner and Forms & links, the Register step, the footer) and from the registration thank-you screen (step 5). Youth headgear is optional; most tournaments use practice weigh-ins (exceptions: Rumble, ND Qualifier, State, Black Hills); brackets on FloWrestling.
 
+## Link preview picture (texts, Facebook)
+- When the site link is texted or shared, the card shows `photos/site/share-boys-girls.jpg` (1200 x 630, same look as the top banner), set by the `og:` and `twitter:` tags at the very start of `index.html`. Before Jan 1, 2027 there were no tags, so phones picked the team photo by themselves. Android Messages crops to the middle square, so keep all words and both faces within the middle 630 pixels. If the picture changes, save it under a NEW file name and update the tags, because apps keep the old one.
+
 ## Short links (use these on flyers and QR codes)
 Each folder holds a tiny page that forwards straight to the Tally form, so printed links never go stale. If a form is ever replaced, change the address in that one file and every flyer keeps working.
 
